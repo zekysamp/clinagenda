@@ -1,6 +1,6 @@
 # ClinAgenda — Agendamento de Consultas
 
-Protótipo da AV2 de Arquitetura de Software. Python 3.12 + Flask 3 (templates Jinja2) + PostgreSQL 16, publicado no Render.
+Protótipo da AV2 de Arquitetura de Software. **Aplicação online:** https://clinagenda-ebwq.onrender.com Python 3.12 + Flask 3 (templates Jinja2) + PostgreSQL 16, publicado no Render.
 A documentação de arquitetura e as especificações (Spec-Driven Development) estão em [`specs/`](specs/).
 
 ## Rodar localmente
