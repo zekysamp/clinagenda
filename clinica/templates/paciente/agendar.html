@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Agendar{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{{ url_for('publico.medicos') }}">← Médicos</a>
+<div class="cartao medico medico-destaque">
+  <div class="avatar">{{ medico.nome.replace('Dr. ', '').replace('Dra. ', '')[:1] }}</div>
+  <div class="medico-info">
+    <strong>{{ medico.nome }}</strong>
+    <span class="etiqueta">{{ medico.especialidade }}</span>
+    <span class="discreto">CRM {{ medico.crm }} · consultas de 30 min</span>
+  </div>
+</div>
+
+<div class="cartao">
+  <form method="get" class="filtro">
+    <label for="data">Data</label>
+    <input type="date" id="data" name="data" value="{{ dia.isoformat() }}" min="{{ data_min.isoformat() }}" max="{{ data_max.isoformat() }}">
+    <button class="botao botao-pequeno">Ver horários</button>
+  </form>
+  <h2 class="subtitulo">{{ dia | dia_semana | capitalize }}, {{ dia | data }}</h2>
+  {% if mensagem %}
+    <p class="aviso-vazio">{{ mensagem }}</p>
+  {% else %}
+  <form method="post" action="{{ url_for('paciente.agendar', medico_id=medico.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="horarios">
+      {% for h in horarios %}
+      <label class="horario">
+        <input type="radio" name="data_hora" value="{{ h.strftime('%Y-%m-%dT%H:%M') }}" required>
+        <span>{{ h | hora }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <button class="botao">Confirmar agendamento</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

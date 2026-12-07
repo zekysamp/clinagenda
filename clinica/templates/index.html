@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<section class="hero">
+  <div>
+    <p class="sobretitulo">Clínica médica · agendamento online</p>
+    <h1>Sua consulta marcada em menos de um minuto.</h1>
+    <p class="hero-texto">Escolha a especialidade, veja os horários livres do médico e confirme. Sem fila no telefone, sem horário duplicado.</p>
+    <div class="acoes">
+      <a class="botao" href="{{ url_for('publico.medicos') }}">Ver médicos e horários</a>
+      {% if not g.usuario %}<a class="botao botao-secundario" href="{{ url_for('auth.cadastro') }}">Criar minha conta</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-cartao">
+    <div class="mini-titulo">Como funciona</div>
+    <ol class="passos">
+      <li><strong>Escolha a especialidade</strong><span>e o médico de sua preferência</span></li>
+      <li><strong>Selecione data e horário</strong><span>só aparecem horários realmente livres</span></li>
+      <li><strong>Pronto</strong><span>acompanhe e cancele em "Minhas consultas"</span></li>
+    </ol>
+  </div>
+</section>
+
+<h2 class="secao-titulo">Especialidades</h2>
+<div class="grade-especialidades">
+  {% for e in especialidades %}
+  <a class="cartao-especialidade" href="{{ url_for('publico.medicos', especialidade=e.id) }}">
+    <span class="esp-nome">{{ e.nome }}</span>
+    <span class="esp-qtd">{{ e.total_medicos }} médico{{ 's' if e.total_medicos != 1 }}</span>
+  </a>
+  {% else %}
+  <p class="vazio">Nenhuma especialidade cadastrada.</p>
+  {% endfor %}
+</div>
+{% endblock %}

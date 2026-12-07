@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Médicos{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <h1>Médicos</h1>
+  <form method="get" class="filtro">
+    <label for="especialidade">Especialidade</label>
+    <select id="especialidade" name="especialidade" onchange="this.form.submit()">
+      <option value="">Todas</option>
+      {% for e in especialidades %}
+      <option value="{{ e.id }}" {{ 'selected' if selecionada == e.id }}>{{ e.nome }}</option>
+      {% endfor %}
+    </select>
+    <noscript><button class="botao botao-pequeno">Filtrar</button></noscript>
+  </form>
+</div>
+<div class="grade-medicos">
+  {% for m in medicos %}
+  <div class="cartao medico">
+    <div class="avatar">{{ m.nome.replace('Dr. ', '').replace('Dra. ', '')[:1] }}</div>
+    <div class="medico-info">
+      <strong>{{ m.nome }}</strong>
+      <span class="etiqueta">{{ m.especialidade }}</span>
+      <span class="discreto">CRM {{ m.crm }}</span>
+    </div>
+    <a class="botao botao-pequeno" href="{{ url_for('paciente.agendar_form', medico_id=m.id) }}">Ver horários</a>
+  </div>
+  {% else %}
+  <p class="vazio">Nenhum médico nesta especialidade.</p>
+  {% endfor %}
+</div>
+{% endblock %}

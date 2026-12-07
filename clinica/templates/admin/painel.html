@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+<h1>Painel da clínica</h1>
+<div class="indicadores">
+  <div class="indicador"><span class="valor">{{ ind.hoje }}</span><span class="rotulo">Consultas hoje</span></div>
+  <div class="indicador"><span class="valor">{{ ind.futuras }}</span><span class="rotulo">Agendadas (futuras)</span></div>
+  <div class="indicador"><span class="valor">{{ ind.canceladas_mes }}</span><span class="rotulo">Canceladas no mês</span></div>
+  <div class="indicador {{ 'alerta-ind' if ind.taxa_faltas > 20 }}"><span class="valor">{{ '%.1f' % ind.taxa_faltas }}%</span><span class="rotulo">Taxa de faltas</span></div>
+  <div class="indicador"><span class="valor">{{ ind.pacientes }}</span><span class="rotulo">Pacientes</span></div>
+  <div class="indicador"><span class="valor">{{ ind.medicos }}</span><span class="rotulo">Médicos</span></div>
+</div>
+<div class="acoes">
+  <a class="botao" href="{{ url_for('admin.consultas') }}">Ver consultas</a>
+  <a class="botao botao-secundario" href="{{ url_for('admin.medicos') }}">Cadastrar médico</a>
+  <a class="botao botao-secundario" href="{{ url_for('admin.especialidades') }}">Especialidades</a>
+</div>
+{% endblock %}

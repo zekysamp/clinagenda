@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Médicos{% endblock %}
+{% block conteudo %}
+<h1>Médicos</h1>
+<div class="duas-colunas-larga">
+  <div class="cartao">
+    <h2 class="subtitulo">Cadastrar médico</h2>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Nome <input name="nome" required placeholder="Dra. Fulana de Tal"></label>
+      <label>E-mail de acesso <input type="email" name="email" required></label>
+      <label>Senha inicial <input type="password" name="senha" required minlength="6"></label>
+      <div class="duas-colunas">
+        <label>CRM <input name="crm" required placeholder="123456-SP"></label>
+        <label>Especialidade
+          <select name="especialidade_id" required>
+            <option value="">Selecione</option>
+            {% for e in especialidades %}<option value="{{ e.id }}">{{ e.nome }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <button class="botao">Cadastrar</button>
+    </form>
+  </div>
+  <div class="tabela-wrapper">
+    <table class="tabela">
+      <thead><tr><th>Nome</th><th>Especialidade</th><th>CRM</th></tr></thead>
+      <tbody>{% for m in medicos %}<tr><td>{{ m.nome }}<br><span class="discreto pequeno">{{ m.email }}</span></td><td>{{ m.especialidade }}</td><td>{{ m.crm }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

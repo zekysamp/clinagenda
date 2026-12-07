@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Consultas{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <h1>Consultas</h1>
+  <form method="get" class="filtro">
+    <input type="date" name="data" value="{{ dia.isoformat() if dia }}">
+    <select name="status">
+      <option value="">Todos os status</option>
+      {% for s in todos_status %}<option value="{{ s }}" {{ 'selected' if status == s }}>{{ s | status }}</option>{% endfor %}
+    </select>
+    <button class="botao botao-pequeno">Filtrar</button>
+    {% if dia or status %}<a href="{{ url_for('admin.consultas') }}">Limpar</a>{% endif %}
+  </form>
+</div>
+<div class="tabela-wrapper">
+<table class="tabela">
+  <thead><tr><th>Data e hora</th><th>Paciente</th><th>Médico</th><th>Especialidade</th><th>Situação</th></tr></thead>
+  <tbody>
+  {% for c in consultas %}
+  <tr><td>{{ c.data_hora | data }} {{ c.data_hora | hora }}</td><td>{{ c.paciente }}</td><td>{{ c.medico }}</td><td>{{ c.especialidade }}</td>
+      <td><span class="status status-{{ c.status }}">{{ c.status | status }}</span></td></tr>
+  {% else %}
+  <tr><td colspan="5" class="vazio">Nenhuma consulta encontrada.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

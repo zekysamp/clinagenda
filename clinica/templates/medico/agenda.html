@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Minha agenda{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <div>
+    <h1>Minha agenda</h1>
+    <p class="discreto">{{ medico.nome }} · {{ medico.especialidade }}</p>
+  </div>
+  <form method="get" class="filtro navegacao-dia">
+    <a class="botao botao-secundario botao-pequeno" href="{{ url_for('medico.agenda', data=anterior.isoformat()) }}">←</a>
+    <input type="date" name="data" value="{{ dia.isoformat() }}" onchange="this.form.submit()">
+    <a class="botao botao-secundario botao-pequeno" href="{{ url_for('medico.agenda', data=proximo.isoformat()) }}">→</a>
+  </form>
+</div>
+<h2 class="subtitulo">{{ dia | dia_semana | capitalize }}, {{ dia | data }} · {{ consultas | length }} consulta{{ 's' if consultas|length != 1 }}</h2>
+
+{% for c in consultas %}
+<div class="cartao consulta {{ 'apagado' if c.status == 'cancelada' }}">
+  <div class="hora-bloco">{{ c.data_hora | hora }}</div>
+  <div class="consulta-info">
+    <strong>{{ c.paciente }}</strong>
+    <span class="discreto">Tel. {{ c.paciente_telefone or '—' }}</span>
+    {% if c.observacoes %}<span class="observacao">“{{ c.observacoes }}”</span>{% endif %}
+  </div>
+  {% if c.pode_registrar %}
+  <form method="post" action="{{ url_for('medico.registrar', consulta_id=c.id) }}" class="registro">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="data" value="{{ dia.isoformat() }}">
+    <input name="observacoes" placeholder="Observações (opcional)">
+    <button name="status" value="realizada" class="botao botao-pequeno">Realizada</button>
+    <button name="status" value="falta" class="botao botao-secundario botao-pequeno">Falta</button>
+  </form>
+  {% else %}
+  <span class="status status-{{ c.status }}">{{ c.status | status }}</span>
+  {% endif %}
+</div>
+{% else %}
+<p class="vazio">Nenhuma consulta nesta data.</p>
+{% endfor %}
+{% endblock %}

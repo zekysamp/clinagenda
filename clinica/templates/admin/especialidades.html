@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Especialidades{% endblock %}
+{% block conteudo %}
+<h1>Especialidades</h1>
+<div class="duas-colunas-larga">
+  <div class="cartao">
+    <h2 class="subtitulo">Nova especialidade</h2>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Nome <input name="nome" required minlength="3"></label>
+      <button class="botao">Cadastrar</button>
+    </form>
+  </div>
+  <div class="tabela-wrapper">
+    <table class="tabela">
+      <thead><tr><th>Especialidade</th><th>Médicos</th></tr></thead>
+      <tbody>{% for e in especialidades %}<tr><td>{{ e.nome }}</td><td>{{ e.total_medicos }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

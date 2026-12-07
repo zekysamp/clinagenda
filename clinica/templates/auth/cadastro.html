@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Criar conta{% endblock %}
+{% block conteudo %}
+<div class="cartao formulario-estreito">
+  <h1>Criar conta de paciente</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Nome completo <input name="nome" required minlength="3" value="{{ request.form.nome }}"></label>
+    <label>E-mail <input type="email" name="email" required value="{{ request.form.email }}"></label>
+    <div class="duas-colunas">
+      <label>CPF <input name="cpf" required inputmode="numeric" placeholder="000.000.000-00" value="{{ request.form.cpf }}"></label>
+      <label>Celular <input name="telefone" required inputmode="tel" placeholder="(11) 90000-0000" value="{{ request.form.telefone }}"></label>
+    </div>
+    <div class="duas-colunas">
+      <label>Senha <input type="password" name="senha" required minlength="6"></label>
+      <label>Confirmar senha <input type="password" name="confirmacao" required minlength="6"></label>
+    </div>
+    <p class="discreto">Usamos seus dados apenas para identificar você no agendamento (LGPD).</p>
+    <button class="botao largo">Criar conta</button>
+  </form>
+</div>
+{% endblock %}

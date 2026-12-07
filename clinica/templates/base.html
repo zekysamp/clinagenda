@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}ClinAgenda{% endblock %} · ClinAgenda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div class="container topo-conteudo">
+    <a class="marca" href="{{ url_for('publico.inicio') }}">
+      <span class="marca-icone">+</span> ClinAgenda
+    </a>
+    <nav class="menu">
+      {% if not g.usuario %}
+        <a href="{{ url_for('publico.medicos') }}">Médicos</a>
+        <a href="{{ url_for('auth.login') }}">Entrar</a>
+        <a class="botao botao-pequeno" href="{{ url_for('auth.cadastro') }}">Criar conta</a>
+      {% else %}
+        {% if g.usuario.perfil == 'paciente' %}
+          <a href="{{ url_for('publico.medicos') }}">Agendar</a>
+          <a href="{{ url_for('paciente.minhas_consultas') }}">Minhas consultas</a>
+        {% elif g.usuario.perfil == 'medico' %}
+          <a href="{{ url_for('medico.agenda') }}">Minha agenda</a>
+        {% else %}
+          <a href="{{ url_for('admin.painel') }}">Painel</a>
+          <a href="{{ url_for('admin.consultas') }}">Consultas</a>
+          <a href="{{ url_for('admin.medicos') }}">Médicos</a>
+          <a href="{{ url_for('admin.especialidades') }}">Especialidades</a>
+        {% endif %}
+        <span class="usuario">{{ g.usuario.nome.split(' ')[0] if g.usuario.perfil == 'paciente' else g.usuario.nome }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link-botao">Sair</button>
+        </form>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main class="container conteudo">
+  {% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% for categoria, msg in mensagens %}
+      <div class="alerta alerta-{{ categoria }}" role="alert">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block conteudo %}{% endblock %}
+</main>
+
+<footer class="rodape">
+  <div class="container">ClinAgenda · protótipo acadêmico · Arquitetura de Software (AV2)</div>
+</footer>
+</body>
+</html>
